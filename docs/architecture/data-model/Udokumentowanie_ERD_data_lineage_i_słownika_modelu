@@ -496,7 +496,7 @@ Wartości są obliczane dla **tego samego zestawu filtrów biznesowych**. Agrega
 - **Dane:** `FactReservation`, z unikaniem wielokrotnego liczenia identyfikatorów rezerwacji.
 - **Reguła:** no-show nie jest anulacją.
 - **Przypadek graniczny:** brak rezerwacji w kohorcie → „Brak danych”.
-- **Do zatwierdzenia:** wybór kohorty (np. data utworzenia lub przyjazdu) i jej jednolite stosowanie w liczniku i mianowniku.
+- **Kohorta:** planowana data przyjazdu (arrival_date_sk) w liczniku i mianowniku. NO_SHOW należy do mianownika i ma osobny licznik.
 - **Przykład kontrolny:** 40 / 200 = **20%**.
 
 ### 6.5. Wskaźniki uzupełniające
@@ -538,7 +538,7 @@ Wskazane kontrole są **planem weryfikacji** — tabela nie oznacza ich przeprow
 | Źródła | Potwierdzić pola, zakres unikalności identyfikatorów oraz mapowanie między systemami |
 | Ziarnistość pokojonocy | Potwierdzić sposób obsługi zmian pokoju, overbookingu i rezerwacji bez przydziału |
 | Dostępność pokoi | Ustalić reguły OOO i warunki włączenia pokoju do mianownika OCC / RevPAR |
-| Rezerwacje i anulacje | Ustalić kwalifikujące statusy i kohortę Cancellation Rate |
+| Rezerwacje i anulacje | Kohorta i statusy zgodnie z sekcją 6.4 |
 | Przychody | Uzgodnić alokację kwot między noce, walutę, podatki i rabaty |
 | Wymiar gościa | Zatwierdzić zakres pseudonimizacji oraz sposób prowadzenia historii SCD2 |
 | Nazewnictwo | Potwierdzić fizyczne odpowiedniki nazw logicznych i konwencję SK/BK |
