@@ -1,0 +1,9 @@
+PASS 2026-12 1 1 (200, 40, 10, 20.0)
+PASS 2027-01 1 1 (1, 0, 0, 0.0)
+PASS 2026-12 2 1 (1, 0, 0, 0.0)
+PASS 2026-12 1 2 (1, 0, 0, 0.0)
+PASS 2026-11 1 1 (None, None, None, None)
+
+PostgreSQL hotelgroup_dw: PASS
+Kontrole: unikalność reservation_bk, poprawność dat przyjazdu i zgodność liczby rezerwacji między faktem a widokiem.
+Wynik dla całego zbioru: 140847 rezerwacji, 13903 anulowane, 5786 NO_SHOW, wskaźnik anulacji 9.87%.
