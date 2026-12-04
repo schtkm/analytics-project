@@ -1,0 +1,89 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "262cad598219a73cdba7",
+  "position": {
+    "x": 903.57609734673315,
+    "y": 655.36052910326293,
+    "z": 9,
+    "height": 351.78753197096131,
+    "width": 860.71873304570227,
+    "tabOrder": 8
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI_Siec"
+                    }
+                  },
+                  "Property": "month_start"
+                }
+              },
+              "queryRef": "KPI_Siec.month_start",
+              "nativeQueryRef": "month_start",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI_Siec"
+                    }
+                  },
+                  "Property": "ADR"
+                }
+              },
+              "queryRef": "KPI_Siec.ADR",
+              "nativeQueryRef": "ADR"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI_Siec"
+                    }
+                  },
+                  "Property": "RevPAR"
+                }
+              },
+              "queryRef": "KPI_Siec.RevPAR",
+              "nativeQueryRef": "RevPAR"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "KPI_Siec"
+                  }
+                },
+                "Property": "month_start"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
