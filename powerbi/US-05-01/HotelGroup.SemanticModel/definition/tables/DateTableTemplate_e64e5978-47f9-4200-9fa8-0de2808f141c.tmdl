@@ -1,0 +1,118 @@
+table DateTableTemplate_e64e5978-47f9-4200-9fa8-0de2808f141c
+	isHidden
+	isPrivate
+	lineageTag: ed267025-8e05-405e-a0f3-bafcd4102f2d
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: fb1862ee-fe4b-4ed5-9010-4a20e316b3d1
+		dataCategory: PaddedDateTableDates
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = User
+
+	column Rok = YEAR([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 01062889-9195-490a-b237-917dd524666a
+		dataCategory: Years
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Year
+
+	column 'Numer miesiąca' = MONTH([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 88c752cc-5692-465b-aed7-a84f237d5968
+		dataCategory: MonthOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = MonthNumber
+
+	column Miesiąc = FORMAT([Date], "MMMM")
+		dataType: string
+		isHidden
+		lineageTag: 50f0187d-4d65-4b30-8f8c-7d492e255bd7
+		dataCategory: Months
+		summarizeBy: none
+		sortByColumn: 'Numer miesiąca'
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Month
+
+	column 'Numer kwartału' = INT(([Numer miesiąca] + 2) / 3)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b591bab2-8f48-4ac2-b408-597399f6d6b6
+		dataCategory: QuarterOfYear
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = QuarterNumber
+
+	column Kwartał = "Kw. " & [Numer kwartału]
+		dataType: string
+		isHidden
+		lineageTag: b6c2ce19-ab33-4fa9-a198-62b3c7f96f3f
+		dataCategory: Quarters
+		summarizeBy: none
+		sortByColumn: 'Numer kwartału'
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Quarter
+
+	column Dzień = DAY([Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e5189c45-f852-46e0-9694-1eb8e950434d
+		dataCategory: DayOfMonth
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+		annotation TemplateId = Day
+
+	hierarchy 'Hierarchia dat'
+		lineageTag: 83f362b4-d38e-4782-9ce8-19be0c0d1a88
+
+		level Rok
+			lineageTag: d3609314-2e0f-4bd6-add0-dc4b00ddde90
+			column: Rok
+
+		level Kwartał
+			lineageTag: eaff5e2b-2da0-4cc6-8bb4-9f976e02258f
+			column: Kwartał
+
+		level Miesiąc
+			lineageTag: 6dc42046-8e34-4934-8e69-1620c50f5303
+			column: Miesiąc
+
+		level Dzień
+			lineageTag: 05c48f74-fe0e-4560-86c1-73ee13a3ace6
+			column: Dzień
+
+		annotation TemplateId = DateHierarchy
+
+	partition DateTableTemplate_e64e5978-47f9-4200-9fa8-0de2808f141c = calculated
+		mode: import
+		source = Calendar(Date(2015,1,1), Date(2015,1,1))
+
+	annotation __PBI_TemplateDateTable = true
+
+	annotation DefaultItem = DateHierarchy
+
