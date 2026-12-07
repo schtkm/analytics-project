@@ -1,0 +1,1 @@
+Raport Power BI dla US-05-03: raport operacyjny dla dyrektora obiektu z dynamicznymi filtrami (OCC, ADR, RevPAR, przychód, anulacje).
