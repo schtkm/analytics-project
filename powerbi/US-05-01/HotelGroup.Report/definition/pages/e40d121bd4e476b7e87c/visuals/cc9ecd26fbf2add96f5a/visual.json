@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "cc9ecd26fbf2add96f5a",
+  "position": {
+    "x": 216.32653061224491,
+    "y": 344.89795918367349,
+    "z": 1,
+    "height": 289.79591836734693,
+    "width": 240.81632653061226
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI_Siec"
+                    }
+                  },
+                  "Property": "OCC"
+                }
+              },
+              "queryRef": "KPI_Siec.OCC",
+              "nativeQueryRef": "OCC"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "545c3cfea94e67fae115",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI_Siec"
+              }
+            },
+            "Property": "OCC"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

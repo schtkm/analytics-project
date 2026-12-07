@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1141513d17ce91d37fe4",
+  "position": {
+    "x": 777.55102040816325,
+    "y": 344.89795918367349,
+    "z": 3,
+    "height": 290.22395685019848,
+    "width": 226.415852861857,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "KPI_Siec"
+                    }
+                  },
+                  "Property": "RevPAR"
+                }
+              },
+              "queryRef": "KPI_Siec.RevPAR",
+              "nativeQueryRef": "RevPAR"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "30D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "311fa82f2e796501e020",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "KPI_Siec"
+              }
+            },
+            "Property": "RevPAR"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

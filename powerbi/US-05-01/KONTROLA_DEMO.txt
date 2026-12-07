@@ -1,0 +1,3 @@
+Dane wyłącznie syntetyczne. Kontrola agregacji z sum liczników i mianowników.
+2025: sold=182251, available=275286, revenue PLN=57493894.76, reservations=99101, cancellations=9782, OCC=66.20%, ADR=315.47 PLN, RevPAR=208.85 PLN, Cancellation=9.87%
+2026: sold=172110, available=251905, revenue PLN=55767107.36, reservations=90683, cancellations=8982, OCC=68.32%, ADR=324.02 PLN, RevPAR=221.38 PLN, Cancellation=9.90%

@@ -1,0 +1,8 @@
+/// Ścieżka do demonstracyjnego pliku HotelGroup
+expression Sciezka_CSV = "C:\HotelGroup\HotelGroup_US_05_01_DEMO.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 47ef01c9-4f75-40e1-9225-94adf8388e26
+
+	annotation PBI_NavigationStepName = Nawigacja
+
+	annotation PBI_ResultType = Text
+
