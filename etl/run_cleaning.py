@@ -74,58 +74,54 @@ def migrate(conn):
 
 
 def _fetch_parent_context(conn, delta_snapshot, config):
-    """Pobiera z core.clean_* rekordy nadrzędne (wraz z przodkami) wymagane do walidacji RELATIONS w delcie."""
+    """Pobiera z core.clean_* rekordy nadrzędne wymagane do walidacji RELATIONS w delcie."""
     context = {t: [] for t in SPECS}
 
-    def fetch_rows(table, key_col, keys):
-        clean_keys = [str(k).strip() for k in keys if k is not None and str(k).strip() != '']
-        if not clean_keys:
-            return []
+    needed_hotels = (
+        {r.get('hotel_id') for r in delta_snapshot['pms_rooms']}
+        | {r.get('hotel_id') for r in delta_snapshot['pms_reservations']}
+        | {r.get('hotel_id') for r in delta_snapshot['fin_budgets_costs']}
+    ) - {r.get('hotel_id') for r in delta_snapshot['pms_hotels']} - {None}
+
+    needed_guests = (
+        {r.get('guest_id') for r in delta_snapshot['pms_reservations']}
+        | {r.get('guest_id') for r in delta_snapshot['pms_stays']}
+    ) - {r.get('guest_id') for r in delta_snapshot['pms_guests']} - {None}
+
+    needed_rooms = (
+        {r.get('room_id') for r in delta_snapshot['pms_reservations']}
+        | {r.get('room_id') for r in delta_snapshot['pms_stays']}
+    ) - {r.get('room_id') for r in delta_snapshot['pms_rooms']} - {None}
+
+    needed_reservations = (
+        {r.get('reservation_id') for r in delta_snapshot['pms_stays']}
+        | {r.get('reservation_id') for r in delta_snapshot['cm_channels']}
+    ) - {r.get('reservation_id') for r in delta_snapshot['pms_reservations']} - {None}
+
+    parent_queries = [
+        ('pms_hotels', 'hotel_id', needed_hotels),
+        ('pms_guests', 'guest_id', needed_guests),
+        ('pms_rooms', 'room_id', needed_rooms),
+        ('pms_reservations', 'reservation_id', needed_reservations),
+    ]
+
+    for table, key_col, keys in parent_queries:
+        if not keys:
+            continue
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute(
                 sql.SQL('SELECT * FROM {} WHERE {} = ANY(%s)').format(
                     sql.Identifier('core', f'clean_{table}'),
                     sql.Identifier(key_col),
                 ),
-                (list(set(clean_keys)),),
+                (list(keys),),
             )
             rows = cur.fetchall()
             for row in rows:
                 row.pop('_etl_run_id', None)
                 if 'currency' not in row and table in config.get('source_currencies', {}):
                     row['currency'] = config['source_currencies'][table]
-            return rows
-
-    # 1. Rezerwacje potrzebne dla pobytów i kanałów sprzedaży
-    needed_reservations = (
-        {str(r.get('reservation_id')).strip() for r in delta_snapshot['pms_stays'] if r.get('reservation_id')}
-        | {str(r.get('reservation_id')).strip() for r in delta_snapshot['cm_channels'] if r.get('reservation_id')}
-    ) - {str(r.get('reservation_id')).strip() for r in delta_snapshot['pms_reservations'] if r.get('reservation_id')}
-    context['pms_reservations'] = fetch_rows('pms_reservations', 'reservation_id', needed_reservations)
-    all_reservations = delta_snapshot['pms_reservations'] + context['pms_reservations']
-
-    # 2. Pokoje potrzebne dla rezerwacji (z delty i z kontekstu) oraz pobytów
-    needed_rooms = (
-        {str(r.get('room_id')).strip() for r in all_reservations if r.get('room_id')}
-        | {str(r.get('room_id')).strip() for r in delta_snapshot['pms_stays'] if r.get('room_id')}
-    ) - {str(r.get('room_id')).strip() for r in delta_snapshot['pms_rooms'] if r.get('room_id')}
-    context['pms_rooms'] = fetch_rows('pms_rooms', 'room_id', needed_rooms)
-    all_rooms = delta_snapshot['pms_rooms'] + context['pms_rooms']
-
-    # 3. Hotele potrzebne dla pokoi, rezerwacji (z delty i z kontekstu) oraz budżetów
-    needed_hotels = (
-        {str(r.get('hotel_id')).strip() for r in all_rooms if r.get('hotel_id')}
-        | {str(r.get('hotel_id')).strip() for r in all_reservations if r.get('hotel_id')}
-        | {str(r.get('hotel_id')).strip() for r in delta_snapshot['fin_budgets_costs'] if r.get('hotel_id')}
-    ) - {str(r.get('hotel_id')).strip() for r in delta_snapshot['pms_hotels'] if r.get('hotel_id')}
-    context['pms_hotels'] = fetch_rows('pms_hotels', 'hotel_id', needed_hotels)
-
-    # 4. Goście potrzebni dla rezerwacji (z delty i z kontekstu) oraz pobytów
-    needed_guests = (
-        {str(r.get('guest_id')).strip() for r in all_reservations if r.get('guest_id')}
-        | {str(r.get('guest_id')).strip() for r in delta_snapshot['pms_stays'] if r.get('guest_id')}
-    ) - {str(r.get('guest_id')).strip() for r in delta_snapshot['pms_guests'] if r.get('guest_id')}
-    context['pms_guests'] = fetch_rows('pms_guests', 'guest_id', needed_guests)
+            context[table] = rows
 
     return context
 
@@ -152,6 +148,7 @@ def run(conn, config, incremental: bool = True):
             conn.execute(sql.SQL('LOCK TABLE {} IN SHARE MODE').format(names))
 
             delta_snapshot = {}
+            delta_keys = {}
             max_timestamps: dict[str, datetime] = {}
 
             for table, (key_fields, fields) in SPECS.items():
@@ -192,6 +189,10 @@ def run(conn, config, incremental: bool = True):
 
                     delta_snapshot[table] = raw_rows
                     max_timestamps[table] = table_max_ts
+                    delta_keys[table] = {
+                        tuple(str(r.get(k)).strip() for k in key_fields)
+                        for r in raw_rows
+                    }
 
             total_delta_rows = sum(len(rows) for rows in delta_snapshot.values())
             if incremental and total_delta_rows == 0:
