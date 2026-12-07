@@ -1,0 +1,22 @@
+model Model
+	culture: pl-PL
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pl-PL
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["KPI_Siec","Sciezka_CSV"]
+
+ref table KPI_Siec
+ref table DateTableTemplate_e64e5978-47f9-4200-9fa8-0de2808f141c
+ref table LocalDateTable_ea6f4330-96c1-4779-aa60-b76510d30a44
+ref table LocalDateTable_5b51146d-904a-414d-a227-6967c0ab1434
+
+ref cultureInfo pl-PL
+

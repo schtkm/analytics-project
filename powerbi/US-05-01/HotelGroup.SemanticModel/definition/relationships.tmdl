@@ -1,0 +1,10 @@
+relationship 0bad8ec5-3210-483d-be9a-379afbc06143
+	joinOnDateBehavior: datePartOnly
+	fromColumn: KPI_Siec.month_start
+	toColumn: LocalDateTable_ea6f4330-96c1-4779-aa60-b76510d30a44.Date
+
+relationship c514ae25-44c0-451e-a048-d7abd72d0eca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: KPI_Siec.year_month
+	toColumn: LocalDateTable_5b51146d-904a-414d-a227-6967c0ab1434.Date
+
