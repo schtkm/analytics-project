@@ -115,7 +115,7 @@ class TestEtlCleaningRules:
     def test_dq_rule_numeric_validation(self, raw_number, expected_valid):
         """DQ-02: Walidacja pól numerycznych (kwoty przychodu, opłaty, prowizje)."""
         try:
-            result = parse_number(raw_number)
+            result = parse_number(raw_number, 2)
         except (ValueError, TypeError):
             result = Invalid
 
@@ -136,7 +136,7 @@ class TestEtlCleaningRules:
     def test_dq_rule_timestamp_validation(self, raw_ts, expected_valid):
         """DQ-03: Walidacja znaczników czasu ładowania i modyfikacji rekordów."""
         try:
-            result = parse_timestamp(raw_ts)
+            result = parse_timestamp(raw_ts, "Europe/Warsaw")
         except (ValueError, TypeError):
             result = Invalid
 
