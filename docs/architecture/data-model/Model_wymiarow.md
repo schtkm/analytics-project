@@ -19,6 +19,8 @@ Zakres obejmuje sześć wymiarów podstawowych i dodatkowy DimSegment, atrybuty,
 - DimChannel uwzględnia syntetyczne źródło Channel Manager (US-02-01). Dodano ogólny kanał DIRECT oraz mapowanie kodów BOOKING i EXPEDIA. W PMS nadal nie ma informacji o kanale sprzedaży.
 - Zestawienia tabelaryczne są zsynchronizowane z arkuszem XLSX
 
+Fizyczny model, pseudonim oraz okresy obowiązywania wersji gościa opisano w [US-03-06](../../US-03-06-model-dim-guest.md).
+
 ## Nazewnictwo, klucze i historia
 
 Nazwy tabel Dim + liczba pojedyncza i PascalCase atrybutów zachowano. Dodatnie klucze zastępcze ...Key nadaje hurtownia, niezależnie od źródłowych ID. BK jednoznacznie identyfikuje zwykły rekord; nazwa nie jest kluczem. DimRoom ma BK (HotelCode, RoomCode), przy czym RoomCode przyjmuje globalnie unikalny room_id z tego generatora. RoomNumber nie identyfikuje pokoju między hotelami. Zmiana numeru pokoju w przyszłych źródłach wymaga zachowania tożsamości w mapowaniu; generator nie modeluje takich zmian.

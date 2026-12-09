@@ -80,10 +80,11 @@ def main():
 
     with connect() as conn:
         conn.autocommit = True
+        # Wait for the CRM import before taking a repeatable-read snapshot.
+        conn.execute("SET lock_timeout = '30s'")
+        conn.execute("SELECT pg_advisory_lock(20260205)")
         with conn.transaction(force_rollback=not args.apply):
             conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-            conn.execute("SET LOCAL lock_timeout = '30s'")
-            conn.execute("SELECT pg_advisory_xact_lock(20260205)")
             for path in (
                 seeds / "US-03-04_load_dimensions.sql",
                 seeds / "US-03-05_load_room_dimensions.sql",

@@ -5,6 +5,8 @@
 
 BEGIN;
 
+SELECT pg_advisory_xact_lock(20260205);
+
 DO $preflight$
 DECLARE
     n_source bigint;
@@ -48,7 +50,7 @@ BEGIN
     FROM core.clean_pms_reservations r
     JOIN core.clean_cm_channels cm ON cm.reservation_id = r.reservation_id
     JOIN mart.dim_hotel h ON h.hotel_bk = r.hotel_id
-    JOIN mart.dim_guest g ON g.guest_bk = r.guest_id
+    JOIN core.guest_versions g ON g.guest_id = r.guest_id AND g.valid_period @> r.check_in_date
     JOIN mart.dim_segment s ON s.segment_bk = r.guest_segment
     JOIN mart.dim_channel c ON c.channel_bk = CASE WHEN cm.channel_code = 'BOOKING' THEN 'BOOKING_COM' ELSE cm.channel_code END
     JOIN mart.dim_date db ON db.full_date = r.booking_date
@@ -93,7 +95,7 @@ SELECT
 FROM core.clean_pms_reservations r
 JOIN core.clean_cm_channels cm ON cm.reservation_id = r.reservation_id
 JOIN mart.dim_hotel h ON h.hotel_bk = r.hotel_id
-JOIN mart.dim_guest g ON g.guest_bk = r.guest_id
+JOIN core.guest_versions g ON g.guest_id = r.guest_id AND g.valid_period @> r.check_in_date
 JOIN mart.dim_segment s ON s.segment_bk = r.guest_segment
 JOIN mart.dim_channel c ON c.channel_bk = CASE WHEN cm.channel_code = 'BOOKING' THEN 'BOOKING_COM' ELSE cm.channel_code END
 JOIN mart.dim_date db ON db.full_date = r.booking_date

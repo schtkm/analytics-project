@@ -19,6 +19,9 @@ Potok wykonuje kolejno import PMS, Channel Managera i finansów, czyszczenie `co
 | 4 | `database/migrations/US-03-05A_fct_room_night_migration.sql` | Schemat pokojonocy |
 | 5 | `database/migrations/US-03-05B_fct_room_inventory_migration.sql` | Schemat dostępności pokoi |
 | 6 | `database/migrations/US-02-05_reservation_bk.sql` | Unikalny klucz biznesowy rezerwacji |
+| 7 | `database/migrations/US-03-06_dim_guest_scd2.sql` | Historia wersji gościa i dobór klucza faktu po dacie |
+
+Polecenia ładowania zdarzeń lojalnościowych opisuje [US-03-06](US-03-06-model-dim-guest.md).
 
 Jeśli używasz starszego schematu, sprawdź również, czy `mart.fct_reservations` zawiera sześć kolumn wymaganych przez model US-03-04. Brakujące kolumny uzupełnij przed uruchomieniem ETL, zgodnie z modelem projektu. [Model rezerwacji US-03-04](https://github.com/schtkm/analytics-project/blob/main/docs/US-03-04-model-fact-reservation.md)
 

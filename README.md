@@ -43,6 +43,7 @@ Wygenerowane pliki z danymi nie są źródłowym kodem projektu; w razie potrzeb
 - Testy SQL: `tests/*.sql`. Przed wykonaniem sprawdź zależności konkretnego skryptu, wymagane tabele i docelową bazę.
 - CI: `.github/workflows/us-02-02.yml` — jego obecność nie oznacza, że wszystkie testy i wszystkie User Stories są uruchamiane w CI.
 - Architektura: [docs/architecture/](docs/architecture/), w tym [rejestr ADR](docs/architecture/adr/README.md).
+- Historyzacja gościa i import syntetycznych zdarzeń CRM. [US-03-06](docs/US-03-06-model-dim-guest.md)
 - Modele pokojonocy i dostępności: `docs/US-03-05A-model-fact-room-night.md` oraz `docs/US-03-05B-model-fact-room-inventory.md`.
 - Miary OCC, ADR i RevPAR: [docs/US-04-01_OCC_ADR_RevPAR.md](docs/US-04-01_OCC_ADR_RevPAR.md).
 - Przegląd wersjonowania: [docs/US-07-03-audyt-repozytorium.md](docs/US-07-03-audyt-repozytorium.md).

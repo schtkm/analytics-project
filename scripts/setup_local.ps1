@@ -207,6 +207,9 @@ try {
     Execute $psql @('-X','-w','-v','ON_ERROR_STOP=1','-h',$pgHost,'-p',$pgPort,'-U',$pgUser,'-d','postgres','-c',"CREATE DATABASE $databaseName;") 'Utworzenie pustej bazy HotelGroup'
     Execute $psql @('-X','-w','-v','ON_ERROR_STOP=1','-1','-h',$pgHost,'-p',$pgPort,'-U',$pgUser,'-d',$databaseName,'-f',$tempSql) 'Schematy staging / core / mart i tabele bazowe'
 
+    $migrationDir = Join-Path $root 'database\migrations'
+    SqlFile (Join-Path $migrationDir 'US-02-04_incremental_load.sql') 'Metadane importu przyrostowego do staging'
+
     # Importy musza odbyc sie PRZED migracja ETL, ktora zamienia daty/kwoty staging na TEXT.
     $importers = Join-Path $generatorDir 'Implementacja_Generatora'
     Execute $python @((Join-Path $importers 'load_staging_pms.py')) 'Import SQLite PMS -> staging'
@@ -223,10 +226,10 @@ try {
     Write-Host "Status ETL: $etlStatus" -ForegroundColor Green
 
     if (-not $CoreOnly) {
-        $migrationDir = Join-Path $root 'database\migrations'
         $seedsDir = Join-Path $root 'database\seeds'
         SqlFile (Join-Path $migrationDir 'US-03-04_migracja_fct_reservations.sql') 'Migracja struktury FactReservation'
         SqlFile (Join-Path $migrationDir 'US-03-04_dim_date_unknown.sql') 'DimDate: UNKNOWN / NOT_APPLICABLE'
+        SqlFile (Join-Path $migrationDir 'US-03-06_dim_guest_scd2.sql') 'Migracja DimGuest SCD2'
         SqlFile (Join-Path $seedsDir 'US-03-04_load_dimensions.sql') 'Zasilenie 5 wymiarow'
         SqlFile (Join-Path $seedsDir 'US-03-05_load_room_dimensions.sql') 'Zasilenie DimRoom i DimRoomType'
         SqlFile (Join-Path $seedsDir 'US-03-04_load_fct_reservations.sql') 'Zasilenie FactReservation'
