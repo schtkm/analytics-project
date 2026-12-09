@@ -1,11 +1,11 @@
 -- US-03-04 | Zasilenie pieciu wymiarow wykorzystywanych przez mart.fct_reservations.
--- Wymaga: US-02-02 (core.clean_*), migracji US-03-04_dim_date_unknown.sql.
+-- Wymaga: US-02-02, US-03-04_dim_date_unknown.sql i US-03-06_dim_guest_scd2.sql.
 -- Uruchom w hotelgroup_dw, PRZED US-03-04_load_fct_reservations.sql.
 -- Nie modyfikuje juz istniejacych rekordow; brakujace rekordy dopisuje.
--- Uwaga: wymiar DimGuest w tym zakresie zawiera tylko jeden rekord na guest_bk
--- (brak wersjonowania SCD w ramach tego zasilenia).
 
 BEGIN;
+
+SELECT pg_advisory_xact_lock(20260205);
 
 DO $preflight$
 BEGIN
@@ -21,7 +21,6 @@ BEGIN
     IF EXISTS (
         SELECT 1 FROM (
             SELECT hotel_bk FROM mart.dim_hotel GROUP BY hotel_bk HAVING count(*) > 1
-            UNION ALL SELECT guest_bk FROM mart.dim_guest GROUP BY guest_bk HAVING count(*) > 1
             UNION ALL SELECT channel_bk FROM mart.dim_channel GROUP BY channel_bk HAVING count(*) > 1
             UNION ALL SELECT segment_bk FROM mart.dim_segment GROUP BY segment_bk HAVING count(*) > 1
         ) duplicates
@@ -66,10 +65,7 @@ SELECT h.hotel_id, h.hotel_name, h.city, h.region
 FROM core.clean_pms_hotels h
 WHERE NOT EXISTS (SELECT 1 FROM mart.dim_hotel d WHERE d.hotel_bk = h.hotel_id);
 
-INSERT INTO mart.dim_guest (guest_bk, first_name, last_name)
-SELECT g.guest_id, g.first_name, g.last_name
-FROM core.clean_pms_guests g
-WHERE NOT EXISTS (SELECT 1 FROM mart.dim_guest d WHERE d.guest_bk = g.guest_id);
+SELECT core.seed_dim_guest();
 
 WITH dates AS (
     SELECT booking_date AS d FROM core.clean_pms_reservations
@@ -106,7 +102,7 @@ BEGIN
     SELECT count(*) INTO joined_count
     FROM core.clean_pms_reservations r
     JOIN mart.dim_hotel h ON h.hotel_bk = r.hotel_id
-    JOIN mart.dim_guest g ON g.guest_bk = r.guest_id
+    JOIN core.guest_versions g ON g.guest_id = r.guest_id AND g.valid_period @> r.check_in_date
     JOIN mart.dim_segment s ON s.segment_bk = r.guest_segment
     JOIN core.clean_cm_channels cm ON cm.reservation_id = r.reservation_id
     JOIN mart.dim_channel c ON c.channel_bk = CASE cm.channel_code WHEN 'BOOKING' THEN 'BOOKING_COM' ELSE cm.channel_code END

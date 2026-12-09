@@ -20,3 +20,6 @@ etl/config.json
 /backups/
 *.backup
 *.dump
+
+# Wygenerowane dane lojalnościowe CRM
+/database/generator/crm_guest_loyalty.csv

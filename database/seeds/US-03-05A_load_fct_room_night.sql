@@ -4,6 +4,8 @@
 
 BEGIN;
 
+SELECT pg_advisory_xact_lock(20260205);
+
 DO $preflight$
 DECLARE
     n_invalid_status BIGINT;
@@ -74,7 +76,7 @@ WITH eligible_stays AS (
         dr_booked.current_room_type_sk AS booked_room_type_sk,
         dr.current_room_type_sk AS occupied_room_type_sk,
         fr.channel_sk,
-        fr.primary_guest_sk,
+        s.guest_id,
         fr.segment_sk,
         s.actual_check_in,
         s.actual_check_out,
@@ -136,7 +138,7 @@ SELECT
     en.booked_room_type_sk,
     en.occupied_room_type_sk,
     en.channel_sk,
-    en.primary_guest_sk,
+    g.guest_sk,
     en.segment_sk,
     1::smallint AS room_night_count,
     (en.night_seq = 1) AS is_arrival_night,
@@ -151,7 +153,9 @@ SELECT
     en.currency_code
 FROM expanded_nights en
 JOIN mart.dim_date dd
-  ON dd.full_date = en.stay_date;
+  ON dd.full_date = en.stay_date
+JOIN core.guest_versions g
+  ON g.guest_id = en.guest_id AND g.valid_period @> en.stay_date;
 
 DO $verify$
 DECLARE
