@@ -1,11 +1,23 @@
-US-06-04 | HotelGroup | Pakiet dowodowy (10.12.2026)
+US-06-04 | HotelGroup | Dokumentacja testów wydajności
+Data wykonania: 10.12.2026
 
-Glowny raport: US-06-04_raport_testow_wydajnosci.md
-Wersja Word jest dostepna rowniez osobno w rozmowie.
+**Cel:** Weryfikacja wydajności dashboardów US-05-01 i US-05-03 w Power BI Desktop.
 
-Zawartosc: 6 plikow JSON z Performance Analyzer, dwa CSV z obliczeniami, skrypt SQL widoku.
-US-05-01 korzysta z 264 miesiecznych agregatow obliczonych z hurtowni 140847 rezerwacji.
-Uwaga: wynik cold open 11-13 s NIE spelnia progu 5 s, jesli ten prog jest wymagany takze dla uruchamiania pliku.
+**Środowisko testowe:**
+- PostgreSQL 17, Docker, Power BI Desktop.
+- 8 hoteli, 140 847 rezerwacji z 30 miesięcy.
+- Testy jakości danych DQ-01–DQ-10 zakończone pozytywnie.
 
-Proponowane polozenie w repozytorium: docs/tests/US-06-04/.
-Nie zalaczac danych uwierzytelniajacych (.env) ani plikow baz danych.
+**Zawartość katalogu:**
+- US-06-04_raport_testow_wydajnosci.md — raport główny.
+- 6 plików JSON — pomiary z Analizatora wydajności Power BI.
+- 2 pliki CSV — zestawienia wyników.
+- US-06-04_widok_US-05-01.sql — definicja widoku raportowego.
+
+**Wyniki:**
+- US-05-01: reakcje wizualizacji na testowane operacje 148–155 ms.
+- US-05-03: reakcje wizualizacji na testowane operacje 225–439 ms.
+- Średni czas otwierania US-05-01: 11,88 s.
+- Średni czas otwierania US-05-03: 12,77 s.
+
+**Wniosek:** Wszystkie badane operacje filtrowania i odświeżania wizualizacji spełniły limit 5 sekund. Czas uruchamiania plików Power BI Desktop przekroczył 5 sekund i został udokumentowany oddzielnie.
