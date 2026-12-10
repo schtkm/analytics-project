@@ -1,0 +1,7 @@
+﻿dashboard,scenario,max_visual_ms,action_to_last_visual_ms,visual_count,evidence
+US-05-01,Odświeżenie wizualizacji,138,155,9,US-05-01_odswiezenie.json
+US-05-01,Filtr: HotelGroup Kraków,119,148,9,US-05-01_filtr_hotel_Krakow.json
+US-05-01,Filtr: rok 2026,121,151,9,US-05-01_filtr_rok_2026.json
+US-05-03,Odświeżenie wizualizacji,267,318,16,US-05-03_odswiezenie.json
+US-05-03,Filtr: HotelGroup Kraków,345,439,16,US-05-03_filtr_hotel_Krakow.json
+US-05-03,Filtr: rok 2025,174,225,16,US-05-03_filtr_rok_2025.json

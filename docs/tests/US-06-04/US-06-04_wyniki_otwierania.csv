@@ -1,0 +1,7 @@
+﻿dashboard,trial,seconds,threshold_seconds,status_if_applied_to_cold_start
+US-05-01,1,12.94,5,FAIL
+US-05-01,2,11.4,5,FAIL
+US-05-01,3,11.3,5,FAIL
+US-05-03,1,12.5,5,FAIL
+US-05-03,2,12.8,5,FAIL
+US-05-03,3,13.0,5,FAIL
